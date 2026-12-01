@@ -21,13 +21,19 @@ public class NinjaController {
     }
 
     @GetMapping("/boasVindas")
-    @Operation(summary = "Mensagem de boas vindas", description = "Essa rota mostra uma mensagem de boas vindas para quem a acessa")
+    @Operation(
+            summary = "Mensagem de boas vindas",
+            description = "Essa rota mostra uma mensagem de boas vindas para quem a acessa"
+    )
     public String boasVindas() {
         return "Essa é a minha primeira mensagem nessa rota.";
     }
 
     @PostMapping("/criar")
-    @Operation(summary = "Cria um novo ninja", description = "Rota cria um novo ninja e insere no banco de dados")
+    @Operation(
+            summary = "Cria um novo ninja",
+            description = "Rota cria um novo ninja e insere no banco de dados"
+    )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Ninja criado com sucesso"),
             @ApiResponse(responseCode = "400", description = "Erro na criação do ninja")
@@ -39,13 +45,21 @@ public class NinjaController {
     }
 
     @GetMapping("/listar")
+    @Operation(summary = "Lista todos os ninjas", description = "Retorna a lista completa de ninjas cadastrados")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lista de ninjas retornada com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Ninja não encontrado")
+    })
     public ResponseEntity<List<NinjaDTO>> listarNinjas() {
         List<NinjaDTO> ninjas = ninjaService.listarNinjas();
         return ResponseEntity.ok(ninjas);
     }
 
     @GetMapping("/listar/{id}")
-    @Operation(summary = "Lista o ninja por Id", description = "Rota lista um ninja pelo seu Id")
+    @Operation(
+            summary = "Lista o ninja por Id",
+            description = "Rota lista um ninja pelo seu Id"
+    )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Ninja listado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Ninja não encontrado")
@@ -62,7 +76,10 @@ public class NinjaController {
     }
 
     @PutMapping("/alterar/{id}")
-    @Operation(summary = "Altera um ninja por Id", description = "Rota altera um ninja pelo seu Id")
+    @Operation(
+            summary = "Altera um ninja por Id",
+            description = "Rota altera um ninja pelo seu Id"
+    )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Ninja alterado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Ninja não encontrado, não foi possível alterar")
@@ -84,6 +101,14 @@ public class NinjaController {
     }
 
     @DeleteMapping("/deletar/{id}")
+    @Operation(
+            summary = "Exclui um ninja por Id",
+            description = "Remove uma ninja pelo Id caso ele exista"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Ninja excluido com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Ninja não encontrado, não foi possível excluir")
+    })
     public ResponseEntity<String> deletarNinjaPorId(@PathVariable Long id) {
         if (ninjaService.listarNinjasPorId(id) != null) {
             ninjaService.deletarNinjaPorId(id);
